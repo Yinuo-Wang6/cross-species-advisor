@@ -8,24 +8,21 @@
 
 ## 你需要先装一样东西：Python
 
-如果电脑里已经有 Python 3.10 或更新的版本，跳过这一步。
+Windows 启动脚本使用 Python 3.11。macOS 和 Linux 使用 Python 3.10 或更新版本。
 
-**怎么知道有没有**：打开命令行（Windows 按 Win 键搜「cmd」，Mac 打开「终端」），输入：
+在 Windows 的 PowerShell 输入 `py -3.11 --version`。在 macOS 或 Linux 的终端输入：
 
 ```
-python --version
+python3 --version
 ```
 
-如果显示 `Python 3.10.x` 或更高，就说明有了。
-
-**没有的话**：去 https://www.python.org/downloads/ 下载安装。
-Windows 安装时**一定要勾选最下面那个 "Add Python to PATH"**，不然后面会找不到。
+可从 [Python 官网](https://www.python.org/downloads/) 安装所需版本。安装后重新打开终端，再检查版本。
 
 ---
 
 ## 第一步：解压
 
-把 `cross-species-advisor-v1.0.zip` 解压到你喜欢的位置，比如桌面。
+从 GitHub 下载仓库 ZIP 并解压，例如解压到文档目录。
 
 解压后应该看到一个文件夹，里面有 `app.py`、`requirements.txt`、`webapp` 这些。
 
@@ -35,7 +32,7 @@ Windows 安装时**一定要勾选最下面那个 "Add Python to PATH"**，不�
 
 ### Windows
 
-双击 `start_windows.bat`
+双击 `start_windows.bat`。首次运行会创建 `.venv` 并联网安装依赖。也可以按 [README 的 PowerShell 步骤](README.md#3-quick-start) 启动。
 
 ### Mac / Linux
 
@@ -52,33 +49,23 @@ chmod +x start_mac_linux.command
 
 然后再双击就好了。
 
-**如果还是不行**，直接在终端里执行这两行（最稳，一定行）：
+也可以在项目目录的终端里运行：
 
 ```
-pip3 install -r requirements.txt
-python3 -m streamlit run app.py
-```
-
-### 或者不管什么系统，都用命令行（最稳）
-
-在解压出来的文件夹里打开命令行，执行：
-
-```
-pip install -r requirements.txt
-streamlit run app.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
 ---
 
-## 第三步：浏览器会自己打开
+## 第三步：在浏览器打开工具
 
-等一两分钟（第一次要装依赖，慢一些），浏览器会自动打开一个页面，地址是：
+启动后，在本机浏览器打开终端显示的地址：
 
 ```
-http://localhost:8501
+http://127.0.0.1:8501
 ```
-
-如果没自动打开，手动在浏览器输入这个地址。
 
 ---
 
