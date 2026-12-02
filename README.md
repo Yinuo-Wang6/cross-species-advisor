@@ -47,18 +47,18 @@ scikit-learn 1.9.1, joblib 1.6.0.
 
 ## 3. Quick start
 
-```bash
-# 1) unpack
-tar xzf cross-species-advisor.tar.gz && cd cross-species-advisor
+Download or clone the repository and open its root directory. On Windows with
+Python 3.11, double-click `start_windows.bat`. To install and run in PowerShell:
 
-# 2) install
-pip install -r requirements-lock.txt
-
-# 3) run
-streamlit run app.py
+```powershell
+py -3.11 -m venv .venv
+$env:PYTHONUTF8 = '1'
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Open http://localhost:8501. The home page has a one-line input box at the top:
+See [快速开始](QUICKSTART.md) for macOS, Linux and Docker instructions.
+Open http://127.0.0.1:8501. The home page has a one-line input box at the top:
 type a request in natural language and the agent will run.
 
 ```
@@ -192,7 +192,7 @@ validate and import.
 }
 ```
 
-Development version: `<GITHUB URL>`
+Development version: [Yinuo-Wang6/cross-species-advisor](https://github.com/Yinuo-Wang6/cross-species-advisor)
 
 ---
 

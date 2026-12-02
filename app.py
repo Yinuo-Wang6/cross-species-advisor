@@ -10,7 +10,10 @@
 """
 import os
 import runpy
+import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(_HERE)
-runpy.run_path(os.path.join(_HERE, 'webapp', 'app_v4.py'), run_name='__main__')
+_WEBAPP = os.path.join(_HERE, 'webapp')
+sys.path.insert(0, _WEBAPP)
+runpy.run_path(os.path.join(_WEBAPP, 'app_v4.py'), run_name='__main__')
